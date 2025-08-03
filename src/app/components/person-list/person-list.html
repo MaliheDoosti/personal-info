@@ -1,0 +1,34 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">لیست پرسنل</h2>
+  <div class="text-right mb-3">
+    <button mat-raised-button color="primary" (click)="openPersonForm()">افزودن پرسنل</button>
+  </div>
+  <dx-toast [(visible)]="isToastVisible" [message]="toastMessage" [type]="toastType"></dx-toast>
+  <dx-data-grid [dataSource]="dataSource" [allowColumnResizing]="true" [columnAutoWidth]="true" [showBorders]="true"
+    keyExpr="id" [rtlEnabled]="true" (onRowRemoving)="onRowRemoving($event)" (onRowInserted)="onRowInserted()"
+    (onRowUpdated)="onRowUpdated()" (onRowRemoved)="onRowRemoved()" (onRowClick)="onRowClick($event)">
+    <dxo-editing mode="popup" [allowUpdating]="false" [allowAdding]="false" [allowDeleting]="true">
+      <dxo-texts [deleteRow]="'حذف'" [addRow]="'افزودن'" [editRow]="'ویرایش'" [saveRowChanges]="'ذخیره'"
+        [cancelRowChanges]="'لغو'"></dxo-texts>
+    </dxo-editing>
+    <div *dxTemplate="let cellData of 'actionButtonsTemplate'">
+      <button mat-icon-button color="primary" (click)="openPersonForm(cellData.row.data, true)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="onRowRemoving({ data: cellData.row.data })">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+    <dxi-column dataField="profilePicture" caption="عکس پروفایل" cellTemplate="profilePictureTemplate"
+      [allowEditing]="false"></dxi-column>
+    <dxi-column dataField="firstName" caption="نام"></dxi-column>
+    <dxi-column dataField="lastName" caption="فامیل"></dxi-column>
+    <dxi-column dataField="age" caption="سن" dataType="number"></dxi-column>
+    <dxi-column dataField="nationalId" caption="کد ملی"></dxi-column>
+    <dxi-column dataField="birthDate" caption="تاریخ تولد"></dxi-column>
+    <dxi-column type="buttons" [width]="120" cellTemplate="actionButtonsTemplate" caption=" عملیات"></dxi-column>
+    <div *dxTemplate="let data of 'profilePictureTemplate'">
+      <img [src]="data.value" alt="Profile" style="width: 50px; height: 50px; border-radius: 50%;" />
+    </div>
+  </dx-data-grid>
+</div>

@@ -1,0 +1,65 @@
+:root{
+    direction: rtl;
+      font-family: 'Vazirmatn', sans-serif;
+}
+.home-container {
+  text-align: center;
+  padding: 50px 20px;
+          font-family: Vazirmatn;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #666;
+  }
+
+  .go-btn {
+    background-color: #1976d2;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #125ea2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 30px 10px;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    .go-btn {
+      padding: 10px 20px;
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.3rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    .go-btn {
+      width: 100%;
+      padding: 10px;
+    }
+  }
+}

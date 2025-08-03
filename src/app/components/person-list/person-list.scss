@@ -1,0 +1,66 @@
+.dx-datagrid {
+  font-family: 'Vazirmatn', sans-serif;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dx-datagrid-headers {
+  background-color: #1976d2;
+  color: white;
+  font-weight: bold;
+}
+
+.dx-datagrid-rowsview .dx-row {
+  transition: background-color 0.3s ease;
+}
+
+.dx-datagrid-rowsview .dx-row:hover {
+  background-color: #e0f2f1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.custom-edit-btn {
+  background-color: #28a745 !important;
+  color: white !important;
+  font-size: 18px;
+}
+
+.custom-delete-btn {
+  background-color: #dc3545 !important;
+  color: white !important;
+  font-size: 18px;
+}
+
+.dx-datagrid .dx-command-edit {
+  text-align: center;
+
+  .dx-link {
+    margin: 0 5px;
+    font-weight: bold;
+    color: #1976d2;
+
+    &::before {
+      font-family: 'FontAwesome';
+      margin-right: 5px;
+    }
+
+    &[aria-label="Edit"]::before {
+      content: "\f044";
+    }
+
+    &[aria-label="Delete"]::before {
+      content: "\f1f8";
+    }
+  }
+}
+
+button {
+  border-radius: 4px !important;
+
+}
